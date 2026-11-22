@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Species Modals</title>
+</head>
+
+<body>
+
+<div th:fragment="modals">
+
+    <!-- ADD SPECIES -->
+    <div class="modal fade" id="addSpeciesModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <form th:action="@{/species}" method="post" th:object="${newSpecies}" class="modal-content">
+                <div class="modal-header bg-purple">
+                    <h5 class="modal-title text-white">Add New Species</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <label for="speciesName" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="speciesName" th:field="*{name}" required>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Add Species</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT SPECIES -->
+    <div th:each="species : ${speciesList}">
+        <div class="modal fade" th:id="'speciesEditModal__' + ${species.id}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <form th:action="@{/species/edit/{id}(id=${species.id})}" method="post" class="modal-content">
+                    <div class="modal-header bg-dark">
+                        <h5 class="modal-title text-white">Edit Species</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" name="name" th:value="${species.name}" required>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success">Save Changes</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE SPECIES -->
+    <div th:each="species : ${speciesList}">
+        <div class="modal fade" th:id="'speciesDeleteModal__' + ${species.id}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger">
+                        <h5 class="modal-title text-white">Delete Species</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body text-center">
+                        <p>Are you sure you want to delete:</p>
+                        <h5 class="text-danger" th:text="${species.name}">Species</h5>
+                    </div>
+
+                    <div class="modal-footer justify-content-center">
+                        <form th:action="@{/species/delete/{id}(id=${species.id})}" method="post">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VetTrack Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- HEADER -->
+<div class="dashboard-header py-4">
+    <div class="container-fluid px-4 px-xl-5">
+        <h1 class="fw-bold">Dashboard</h1>
+        <p class="text-muted mb-0">Manage clinic owners, animals and species.</p>
+    </div>
+</div>
+
+<!-- OWNERS -->
+<section id="owners" class="owners-section py-4">
+    <div class="container-fluid px-4 px-xl-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1">Owners</h2>
+                <p class="text-muted mb-0">Registered animal owners</p>
+            </div>
+
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addOwnerModal">Add Owner</button>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4" th:each="owner : ${owners}">
+                <div class="card h-100 card-hover">
+
+                    <div class="card-header bg-primary">
+                        <h5 class="mb-0 text-white" th:text="${owner.firstName + ' ' + owner.lastName}">Owner Name</h5>
+                    </div>
+
+                    <div class="card-body">
+                        <p class="mb-0"><strong>Email:</strong> <span th:text="${owner.email}">Email</span></p>
+                    </div>
+
+                    <div class="card-footer bg-white">
+                        <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal"
+                                th:attr="data-bs-target='#ownerDetailsModal__' + ${owner.id}">Details</button>
+                        <button class="btn btn-outline-dark btn-sm" data-bs-toggle="modal"
+                                th:attr="data-bs-target='#ownerEditModal__' + ${owner.id}">Edit</button>
+                        <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
+                                th:attr="data-bs-target='#ownerDeleteModal__' + ${owner.id}">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="alert alert-light mt-4 mb-0" th:if="${#lists.isEmpty(owners)}">No owners have been registered.</div>
+    </div>
+</section>
+
+<!-- ANIMALS -->
+<section id="animals" class="animals-section py-4">
+    <div class="container-fluid px-4 px-xl-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1">Animals</h2>
+                <p class="text-muted mb-0">Animals registered at the clinic</p>
+            </div>
+
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addAnimalModal">Add Animal</button>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4" th:each="animal : ${animals}">
+                <div class="card h-100 card-hover">
+
+                    <div class="card-header bg-success">
+                        <h5 class="mb-0 text-white" th:text="${animal.name}">Animal Name</h5>
+                    </div>
+
+                    <div class="card-body">
+                        <p><strong>Species:</strong> <span th:text="${animal.speciesName}">Species</span></p>
+                        <p><strong>Owner:</strong> <span th:text="${animal.ownerName}">Owner</span></p>
+                        <p><strong>Date of birth:</strong> <span th:text="${animal.dateOfBirth != null ? #temporals.format(animal.dateOfBirth, 'dd.MM.yyyy.') : 'Not provided'}"></span></p>
+                        <p class="mb-0"><strong>Weight:</strong> <span th:text="${animal.weight != null ? animal.weight + ' kg' : 'Not provided'}"></span></p>
+                    </div>
+
+                    <div class="card-footer bg-white">
+                        <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal"
+                                th:attr="data-bs-target='#animalDetailsModal__' + ${animal.id}">Details</button>
+                        <button class="btn btn-outline-dark btn-sm" data-bs-toggle="modal"
+                                th:attr="data-bs-target='#animalEditModal__' + ${animal.id}">Edit</button>
+                        <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
+                                th:attr="data-bs-target='#animalDeleteModal__' + ${animal.id}">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="alert alert-light mt-4 mb-0" th:if="${#lists.isEmpty(animals)}">No animals have been registered.</div>
+    </div>
+</section>
+
+<!-- SPECIES -->
+<section id="species" class="species-section py-4">
+    <div class="container-fluid px-4 px-xl-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1">Species</h2>
+                <p class="text-muted mb-0">Species supported by the clinic</p>
+            </div>
+            <button class="btn btn-purple" data-bs-toggle="modal" data-bs-target="#addSpeciesModal">Add Species</button>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4" th:each="species : ${speciesList}">
+                <div class="card h-100 card-hover">
+
+                    <div class="card-header bg-purple">
+                        <h5 class="mb-0 text-white" th:text="${species.name}">Species</h5>
+                    </div>
+
+                    <div class="card-footer bg-white">
+                        <button class="btn btn-outline-dark btn-sm" data-bs-toggle="modal"
+                                th:attr="data-bs-target='#speciesEditModal__' + ${species.id}">Edit</button>
+                        <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
+                                th:attr="data-bs-target='#speciesDeleteModal__' + ${species.id}">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="alert alert-light mt-4 mb-0" th:if="${#lists.isEmpty(speciesList)}">No species have been added.</div>
+    </div>
+</section>
+
+<!-- MODALS -->
+<div th:replace="~{fragments/owner_modals :: modals}"></div>
+<div th:replace="~{fragments/animal_modals :: modals}"></div>
+<div th:replace="~{fragments/species_modals :: modals}"></div>
+
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+</html>

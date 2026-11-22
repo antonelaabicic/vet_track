@@ -1,0 +1,66 @@
+body {
+    background-color: #eeeaf7;
+}
+
+.home-header {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("../images/vet-header.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* DASHBOARD */
+.dashboard-header {
+    background-color: #f8f9fa;
+}
+
+.owners-section {
+    background-color: #9bc7e6;
+}
+
+.animals-section {
+    background-color: #b7e4d1;
+}
+
+.species-section {
+    background-color: #c79be6;
+}
+
+/* PURPLE */
+.bg-purple {
+    background-color: #6f42c1;
+}
+
+.btn-purple {
+    color: white;
+    background-color: #6f42c1;
+    border-color: #6f42c1;
+}
+
+.btn-purple:hover {
+    color: white;
+    background-color: #59359a;
+    border-color: #59359a;
+}
+
+/* CARDS */
+.card-hover {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card-hover:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* NAVBAR */
+.navbar-dark .navbar-nav .nav-link {
+    color: #f8f9fa;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    text-decoration: underline;
+}
