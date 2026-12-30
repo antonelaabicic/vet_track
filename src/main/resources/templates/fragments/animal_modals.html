@@ -11,9 +11,9 @@
 <div th:fragment="modals">
 
     <!-- ADD ANIMAL -->
-    <div class="modal fade" id="addAnimalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal" id="addAnimalModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg">
-            <form th:action="@{/animals}" method="post" th:object="${newAnimal}" class="modal-content">
+            <form th:action="@{/animals}" method="post" th:object="${newAnimal}" class="modal-content" novalidate>
                 <div class="modal-header bg-success">
                     <h5 class="modal-title text-white">Add New Animal</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -23,16 +23,19 @@
                     <div class="col-md-6">
                         <label for="animalName" class="form-label">Name</label>
                         <input type="text" class="form-control" id="animalName" th:field="*{name}" required>
+                        <div class="text-danger small mt-1" th:errors="*{name}"></div>
                     </div>
 
                     <div class="col-md-6">
                         <label for="animalBirthDate" class="form-label">Date of Birth</label>
                         <input type="date" class="form-control" id="animalBirthDate" th:field="*{dateOfBirth}">
+                        <div class="text-danger small mt-1" th:errors="*{dateOfBirth}"></div>
                     </div>
 
                     <div class="col-md-6">
                         <label for="animalWeight" class="form-label">Weight (kg)</label>
                         <input type="number" step="0.01" min="0" class="form-control" id="animalWeight" th:field="*{weight}">
+                        <div class="text-danger small mt-1" th:errors="*{weight}"></div>
                     </div>
 
                     <div class="col-md-6">
@@ -41,6 +44,7 @@
                             <option value="">Select species</option>
                             <option th:each="species : ${speciesList}" th:value="${species.id}" th:text="${species.name}"></option>
                         </select>
+                        <div class="text-danger small mt-1" th:errors="*{speciesId}"></div>
                     </div>
 
                     <div class="col-md-12">
@@ -50,6 +54,7 @@
                             <option th:each="owner : ${owners}" th:value="${owner.id}"
                                     th:text="${owner.firstName + ' ' + owner.lastName}"></option>
                         </select>
+                        <div class="text-danger small mt-1" th:errors="*{ownerId}"></div>
                     </div>
                 </div>
 
@@ -63,7 +68,7 @@
 
     <!-- ANIMAL DETAILS -->
     <div th:each="animal : ${animals}">
-        <div class="modal fade" th:id="'animalDetailsModal__' + ${animal.id}" tabindex="-1" aria-hidden="true">
+        <div class="modal" th:id="'animalDetailsModal__' + ${animal.id}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content border-info">
                     <div class="modal-header bg-info">
@@ -89,15 +94,57 @@
 
     <!-- EDIT ANIMAL -->
     <div th:each="animal : ${animals}">
-        <div class="modal fade" th:id="'animalEditModal__' + ${animal.id}" tabindex="-1" aria-hidden="true">
+        <div class="modal" th:id="'animalEditModal__' + ${animal.id}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-lg">
-                <form th:action="@{/animals/edit/{id}(id=${animal.id})}" method="post" class="modal-content">
+                <form th:action="@{/animals/edit/{id}(id=${animal.id})}" method="post" class="modal-content" novalidate>
                     <div class="modal-header bg-dark">
                         <h5 class="modal-title text-white">Edit Animal</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
 
-                    <div class="modal-body row g-3">
+                    <div class="modal-body row g-3" th:if="${editAnimalId == animal.id}" th:object="${editAnimal}">
+                        <div class="col-md-6">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" th:field="*{name}" required>
+                            <div class="text-danger small mt-1" th:errors="*{name}"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" class="form-control" th:field="*{dateOfBirth}">
+                            <div class="text-danger small mt-1" th:errors="*{dateOfBirth}"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Weight (kg)</label>
+                            <input type="number" step="0.01" min="0.01" class="form-control" th:field="*{weight}">
+                            <div class="text-danger small mt-1" th:errors="*{weight}"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Species</label>
+                            <select class="form-select" th:field="*{speciesId}" required>
+                                <option value="">Select species</option>
+                                <option th:each="species : ${speciesList}"
+                                        th:value="${species.id}"
+                                        th:text="${species.name}"></option>
+                            </select>
+                            <div class="text-danger small mt-1" th:errors="*{speciesId}"></div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label">Owner</label>
+                            <select class="form-select" th:field="*{ownerId}" required>
+                                <option value="">Select owner</option>
+                                <option th:each="owner : ${owners}"
+                                        th:value="${owner.id}"
+                                        th:text="${owner.firstName + ' ' + owner.lastName}"></option>
+                            </select>
+                            <div class="text-danger small mt-1" th:errors="*{ownerId}"></div>
+                        </div>
+                    </div>
+
+                    <div class="modal-body row g-3" th:unless="${editAnimalId == animal.id}">
                         <div class="col-md-6">
                             <label class="form-label">Name</label>
                             <input type="text" class="form-control" name="name" th:value="${animal.name}" required>
@@ -110,13 +157,15 @@
 
                         <div class="col-md-6">
                             <label class="form-label">Weight (kg)</label>
-                            <input type="number" step="0.01" min="0" class="form-control" name="weight" th:value="${animal.weight}">
+                            <input type="number" step="0.01" min="0.01" class="form-control" name="weight" th:value="${animal.weight}">
                         </div>
 
                         <div class="col-md-6">
                             <label class="form-label">Species</label>
                             <select class="form-select" name="speciesId" required>
-                                <option th:each="species : ${speciesList}" th:value="${species.id}" th:text="${species.name}"
+                                <option th:each="species : ${speciesList}"
+                                        th:value="${species.id}"
+                                        th:text="${species.name}"
                                         th:selected="${species.id == animal.speciesId}"></option>
                             </select>
                         </div>
@@ -124,7 +173,8 @@
                         <div class="col-md-12">
                             <label class="form-label">Owner</label>
                             <select class="form-select" name="ownerId" required>
-                                <option th:each="owner : ${owners}" th:value="${owner.id}"
+                                <option th:each="owner : ${owners}"
+                                        th:value="${owner.id}"
                                         th:text="${owner.firstName + ' ' + owner.lastName}"
                                         th:selected="${owner.id == animal.ownerId}"></option>
                             </select>
@@ -142,7 +192,7 @@
 
     <!-- DELETE ANIMAL -->
     <div th:each="animal : ${animals}">
-        <div class="modal fade" th:id="'animalDeleteModal__' + ${animal.id}" tabindex="-1" aria-hidden="true">
+        <div class="modal" th:id="'animalDeleteModal__' + ${animal.id}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content border-danger">
                     <div class="modal-header bg-danger">

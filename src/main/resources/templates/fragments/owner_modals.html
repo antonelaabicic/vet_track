@@ -11,9 +11,9 @@
 <div th:fragment="modals">
 
     <!-- ADD OWNER -->
-    <div class="modal fade" id="addOwnerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal" id="addOwnerModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg">
-            <form th:action="@{/owners}" method="post" th:object="${newOwner}" class="modal-content">
+            <form th:action="@{/owners}" method="post" th:object="${newOwner}" class="modal-content" novalidate>
                 <div class="modal-header bg-primary">
                     <h5 class="modal-title text-white">Add New Owner</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -23,16 +23,19 @@
                     <div class="col-md-6">
                         <label for="ownerFirstName" class="form-label">First Name</label>
                         <input type="text" class="form-control" id="ownerFirstName" th:field="*{firstName}" required>
+                        <div class="text-danger small mt-1" th:errors="*{firstName}"></div>
                     </div>
 
                     <div class="col-md-6">
                         <label for="ownerLastName" class="form-label">Last Name</label>
                         <input type="text" class="form-control" id="ownerLastName" th:field="*{lastName}" required>
+                        <div class="text-danger small mt-1" th:errors="*{lastName}"></div>
                     </div>
 
                     <div class="col-md-12">
                         <label for="ownerEmail" class="form-label">Email</label>
                         <input type="email" class="form-control" id="ownerEmail" th:field="*{email}" required>
+                        <div class="text-danger small mt-1" th:errors="*{email}"></div>
                     </div>
                 </div>
 
@@ -46,7 +49,7 @@
 
     <!-- OWNER DETAILS -->
     <div th:each="owner : ${owners}">
-        <div class="modal fade" th:id="'ownerDetailsModal__' + ${owner.id}" tabindex="-1" aria-hidden="true">
+        <div class="modal" th:id="'ownerDetailsModal__' + ${owner.id}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content border-info">
                     <div class="modal-header bg-info">
@@ -70,24 +73,50 @@
 
     <!-- EDIT OWNER -->
     <div th:each="owner : ${owners}">
-        <div class="modal fade" th:id="'ownerEditModal__' + ${owner.id}" tabindex="-1" aria-hidden="true">
+        <div class="modal" th:id="'ownerEditModal__' + ${owner.id}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-lg">
-                <form th:action="@{/owners/edit/{id}(id=${owner.id})}" method="post" class="modal-content">
+                <form th:action="@{/owners/edit/{id}(id=${owner.id})}" method="post" class="modal-content" novalidate>
                     <div class="modal-header bg-dark">
                         <h5 class="modal-title text-white">Edit Owner</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
-                    <div class="modal-body row g-3">
+
+                    <div class="modal-body row g-3" th:if="${editOwnerId == owner.id}" th:object="${editOwner}">
+                        <div class="col-md-6">
+                            <label th:for="'editOwnerFirstName__' + ${owner.id}" class="form-label">First Name</label>
+                            <input type="text" class="form-control" th:id="'editOwnerFirstName__' + ${owner.id}"
+                                   th:field="*{firstName}" required>
+                            <div class="text-danger small mt-1" th:errors="*{firstName}"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label th:for="'editOwnerLastName__' + ${owner.id}" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" th:id="'editOwnerLastName__' + ${owner.id}"
+                                   th:field="*{lastName}" required>
+                            <div class="text-danger small mt-1" th:errors="*{lastName}"></div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label th:for="'editOwnerEmail__' + ${owner.id}" class="form-label">Email</label>
+                            <input type="email" class="form-control" th:id="'editOwnerEmail__' + ${owner.id}"
+                                   th:field="*{email}" required>
+                            <div class="text-danger small mt-1" th:errors="*{email}"></div>
+                        </div>
+                    </div>
+
+                    <div class="modal-body row g-3" th:unless="${editOwnerId == owner.id}">
                         <div class="col-md-6">
                             <label th:for="'editOwnerFirstName__' + ${owner.id}" class="form-label">First Name</label>
                             <input type="text" class="form-control" th:id="'editOwnerFirstName__' + ${owner.id}"
                                    name="firstName" th:value="${owner.firstName}" required>
                         </div>
+
                         <div class="col-md-6">
                             <label th:for="'editOwnerLastName__' + ${owner.id}" class="form-label">Last Name</label>
                             <input type="text" class="form-control" th:id="'editOwnerLastName__' + ${owner.id}"
                                    name="lastName" th:value="${owner.lastName}" required>
                         </div>
+
                         <div class="col-md-12">
                             <label th:for="'editOwnerEmail__' + ${owner.id}" class="form-label">Email</label>
                             <input type="email" class="form-control" th:id="'editOwnerEmail__' + ${owner.id}"
@@ -106,7 +135,7 @@
 
     <!-- DELETE OWNER -->
     <div th:each="owner : ${owners}">
-        <div class="modal fade" th:id="'ownerDeleteModal__' + ${owner.id}" tabindex="-1" aria-hidden="true">
+        <div class="modal" th:id="'ownerDeleteModal__' + ${owner.id}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content border-danger">
                     <div class="modal-header bg-danger">

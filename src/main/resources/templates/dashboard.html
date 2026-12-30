@@ -141,9 +141,13 @@
 <div th:replace="~{fragments/owner_modals :: modals}"></div>
 <div th:replace="~{fragments/animal_modals :: modals}"></div>
 <div th:replace="~{fragments/species_modals :: modals}"></div>
+<div th:replace="~{fragments/toast :: toast}"></div>
 
+<div id="modalState" th:data-open-modal="${openModal}"></div>
 
 <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/modal.js}"></script>
+<script th:src="@{/js/toast.js}"></script>
 
 </body>
 </html>

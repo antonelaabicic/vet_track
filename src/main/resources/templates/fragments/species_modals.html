@@ -11,9 +11,9 @@
 <div th:fragment="modals">
 
     <!-- ADD SPECIES -->
-    <div class="modal fade" id="addSpeciesModal" tabindex="-1" aria-hidden="true">
+    <div class="modal" id="addSpeciesModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
-            <form th:action="@{/species}" method="post" th:object="${newSpecies}" class="modal-content">
+            <form th:action="@{/species}" method="post" th:object="${newSpecies}" class="modal-content" novalidate>
                 <div class="modal-header bg-purple">
                     <h5 class="modal-title text-white">Add New Species</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -22,6 +22,7 @@
                 <div class="modal-body">
                     <label for="speciesName" class="form-label">Name</label>
                     <input type="text" class="form-control" id="speciesName" th:field="*{name}" required>
+                    <div class="text-danger small mt-1" th:errors="*{name}"></div>
                 </div>
 
                 <div class="modal-footer">
@@ -34,9 +35,9 @@
 
     <!-- EDIT SPECIES -->
     <div th:each="species : ${speciesList}">
-        <div class="modal fade" th:id="'speciesEditModal__' + ${species.id}" tabindex="-1" aria-hidden="true">
+        <div class="modal" th:id="'speciesEditModal__' + ${species.id}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog">
-                <form th:action="@{/species/edit/{id}(id=${species.id})}" method="post" class="modal-content">
+                <form th:action="@{/species/edit/{id}(id=${species.id})}" method="post" class="modal-content" novalidate>
                     <div class="modal-header bg-dark">
                         <h5 class="modal-title text-white">Edit Species</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -44,7 +45,14 @@
 
                     <div class="modal-body">
                         <label class="form-label">Name</label>
-                        <input type="text" class="form-control" name="name" th:value="${species.name}" required>
+                        <div th:if="${editSpeciesId == species.id}" th:object="${editSpecies}">
+                            <input type="text" class="form-control" th:field="*{name}" required>
+                            <div class="text-danger small mt-1" th:errors="*{name}"></div>
+                        </div>
+
+                        <div th:unless="${editSpeciesId == species.id}">
+                            <input type="text" class="form-control" name="name" th:value="${species.name}" required>
+                        </div>
                     </div>
 
                     <div class="modal-footer">
@@ -58,7 +66,7 @@
 
     <!-- DELETE SPECIES -->
     <div th:each="species : ${speciesList}">
-        <div class="modal fade" th:id="'speciesDeleteModal__' + ${species.id}" tabindex="-1" aria-hidden="true">
+        <div class="modal" th:id="'speciesDeleteModal__' + ${species.id}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header bg-danger">

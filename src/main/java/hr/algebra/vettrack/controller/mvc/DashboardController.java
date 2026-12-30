@@ -1,11 +1,9 @@
-package hr.algebra.vettrack.controller;
+package hr.algebra.vettrack.controller.mvc;
 
 import hr.algebra.vettrack.dto.AnimalDto;
 import hr.algebra.vettrack.dto.OwnerDto;
 import hr.algebra.vettrack.dto.SpeciesDto;
-import hr.algebra.vettrack.service.AnimalService;
-import hr.algebra.vettrack.service.OwnerService;
-import hr.algebra.vettrack.service.SpeciesService;
+import hr.algebra.vettrack.util.DashboardModelHelper;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,9 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 @AllArgsConstructor
 public class DashboardController {
 
-    private final OwnerService ownerService;
-    private final AnimalService animalService;
-    private final SpeciesService speciesService;
+    private final DashboardModelHelper dashboardModelHelper;
 
     @GetMapping("/")
     public String home() {
@@ -26,9 +22,7 @@ public class DashboardController {
 
     @GetMapping("/dashboard")
     public String dashboard(Model model) {
-        model.addAttribute("owners", ownerService.findAll());
-        model.addAttribute("animals", animalService.findAll());
-        model.addAttribute("speciesList", speciesService.findAll());
+        dashboardModelHelper.populateLists(model);
 
         model.addAttribute("newOwner", new OwnerDto());
         model.addAttribute("newAnimal", new AnimalDto());
